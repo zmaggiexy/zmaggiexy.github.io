@@ -1,0 +1,22 @@
+{
+  "name": "maggie-personal-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "SITE_DEMO=1 astro dev",
+    "build": "node src/lib/data.mjs && astro build && node scripts/paths.mjs",
+    "preview": "astro preview",
+    "refresh": "node scripts/activity.mjs",
+    "demo": "SITE_DEMO=1 node src/lib/data.mjs && SITE_DEMO=1 astro build && node scripts/paths.mjs && node scripts/offline.mjs",
+    "pages": "pnpm build && node scripts/check.mjs --production && node scripts/pages.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.16.6",
+    "katex": "^0.16.25",
+    "marked": "^16.3.0",
+    "marked-katex-extension": "^5.1.13",
+    "sharp": "~0.34.5",
+    "yaml": "^2.9.1"
+  },
+  "packageManager": "pnpm@11.25.0"
+}
