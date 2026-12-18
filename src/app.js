@@ -72,12 +72,20 @@ for(const b of all('[data-filter]')){
   window.scrollTo(0,0)
  }
 }
+// Keep the cover link on its own page. Only its visible label fades over the painting.
+const indexPage=pages.get('index')
+const stamp=$('.cover .stamp').cloneNode(true)
+stamp.setAttribute('aria-hidden','true')
+indexPage.prepend(stamp)
 function route(){
  let key
  try{key=decodeURIComponent(location.hash.slice(1))}catch{}
  if(!pages.has(key))key='cover'
  if(current===key)return
  if(current)memory.set(current,scrollY)
+ const entering=current==='cover'&&key==='index'
+ indexPage.classList.toggle('arriving',entering)
+ if(entering)dial()
  current=key
  dialog.close()
  for(const [id,el] of pages)el.hidden=key!==id

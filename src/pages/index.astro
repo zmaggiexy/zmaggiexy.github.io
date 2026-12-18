@@ -31,10 +31,6 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 <link rel="icon" href="data:,"/>
 </head>
 <body style="background-color:#233343;color:#fff8e9;margin:0" data-demo={demo?'yes':'no'}>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="ticks">{marks.map(([a,b],i)=><g transform={'rotate('+i*30+')'}><rect x="-5.5" y="-383" width="11" height="24" fill={a}/><rect x="-5.5" y="-359" width="11" height="23" fill={b}/></g>)}</g>
-<g id="watch"><use href="#ticks"/><path class="hour" stroke="currentColor"/><path class="minute" stroke="currentColor"/></g>
-</defs></svg>
 <a class="mini" hidden href="#index" aria-label="Return to index"><svg viewBox="-24 -24 48 48" aria-hidden="true">
 {marks.map(([a,b],i)=><g transform={'rotate('+i*30+')'}><rect x="-1.6" y="-23" width="3.2" height="4.5" fill={a}/><rect x="-1.6" y="-18.5" width="3.2" height="4.5" fill={b}/></g>)}
 <path d="M -5 9 L0 0 L8 3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></a>
@@ -46,7 +42,13 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 <section data-page="index" class="full index" hidden>
 <img class="painting" src="./assets/flowers.jpg" alt=""/>
 <nav class="dial" aria-label="Index">
-<svg aria-label="Hong Kong time" viewBox="-390 -390 780 780"><use href="#watch"/></svg>
+<svg aria-label="Hong Kong time" viewBox="-390 -390 780 780">
+{marks.map(([a,b],i)=><g class="tick" style={'--step:'+i} transform={'rotate('+i*30+')'}>
+<rect x="-5.5" y="-383" width="11" height="24" fill={a}/>
+<rect x="-5.5" y="-359" width="11" height="23" fill={b}/>
+</g>)}
+<g class="hands" stroke="currentColor"><path class="hour"/><path class="minute"/></g>
+</svg>
 {['Projects','Notes','Essentials','Bilibili','About Me'].map((t,i)=><a href={'#'+['projects','notes','books','bilibili','about'][i]}>{t}</a>)}
 </nav>
 </section>

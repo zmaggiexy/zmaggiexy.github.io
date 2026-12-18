@@ -16,10 +16,21 @@ a:hover,a:hover h2,button:hover{color:white}
 a:not(.mini):hover,.dial a:hover,.filters button:hover{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 .full{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate;overflow:hidden}
 .cover>a{position:absolute;inset:0}
-.cover .stamp{position:absolute;top:max(5.77%,env(safe-area-inset-top));right:4.24%;font-size:clamp(19px,1.84vw,26px);text-align:right;text-shadow:0 1px 6px #101218;display:block}
+.full .stamp{position:absolute;top:max(5.77%,env(safe-area-inset-top));right:4.24%;font-size:clamp(19px,1.84vw,26px);text-align:right;text-shadow:0 1px 6px #101218;display:block}
 .chips{display:flex;gap:.096em;margin-bottom:.34em}
 .chips i{width:.92em;aspect-ratio:1}
 .cover a:hover .stamp{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.index .stamp{visibility:hidden;pointer-events:none;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes dim-painting{from{opacity:1}}
+ @keyframes dismiss-stamp{from{opacity:1;visibility:visible}to{opacity:0;visibility:visible}}
+ @keyframes reveal{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+ .arriving .stamp{animation:dismiss-stamp 160ms ease-in}
+ .arriving .painting{animation:dim-painting 760ms cubic-bezier(.4,0,.2,1)}
+ .arriving .tick{animation:reveal 165ms ease-out calc(280ms + var(--step) * 44ms) backwards}
+ .arriving .hands{animation:reveal 240ms ease-out 800ms backwards}
+ .arriving .dial a{animation:reveal 280ms ease-out 920ms backwards}
+}
 .dial{width:min(86.67vh,92vw);width:min(86.67dvh,92vw);aspect-ratio:1;position:relative;container-type:inline-size}
 .dial svg,.mini svg{width:100%;height:100%;display:block}
 .dial a{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:min(3.3vh,3.52vw);font-size:3.83cqw;padding-block:.45em}
@@ -124,7 +135,7 @@ body:has(dialog[open]){overflow:hidden}
  .mini{width:38px;left:3%}.reading{width:68vw}
 }
 @media(max-width:780px){
- .cover .stamp{top:max(5%,env(safe-area-inset-top));right:6%;font-size:18px}
+ .full .stamp{top:max(5%,env(safe-area-inset-top));right:6%;font-size:18px}
  .dial a{font-size:4.25cqw}.dial a:nth-of-type(5){font-size:4.85cqw}
  .mini,.return{position:fixed;top:15px;left:5%;background:#233343f7;box-shadow:0 0 0 5px #233343ef;border-radius:50%;width:39px}
  .return{width:auto;border-radius:0}
