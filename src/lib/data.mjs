@@ -70,7 +70,7 @@ function docs(type){
     media.add(name)
     return '<img loading="lazy" src="./media/'+encodeURIComponent(name)+'"'
    })
-   return {...meta,id:type+'-'+n.slice(0,-3),html,tags:meta.tags||[]}
+   return {...meta,source:root+'/'+type+'/'+n,id:type+'-'+n.slice(0,-3),html,tags:meta.tags||[]}
   }).filter(Boolean)
  }
  const real=load(root)
