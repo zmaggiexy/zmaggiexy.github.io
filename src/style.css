@@ -363,3 +363,23 @@ body{font-family:var(--text);letter-spacing:0}
  .front::after{content:"";position:absolute;inset:0;background:#16120f;opacity:var(--shade,0);pointer-events:none}
  .front .down{opacity:var(--hint,1)}
 }
+
+.colophon{flex-wrap:wrap;gap:14px}
+.colophon a[href="#colophon"]{font-weight:700;letter-spacing:-.024em}
+.credits h2{font-size:22px;margin:0 0 1.2em}
+.credits section{margin:42px 0;border-top:1px solid var(--line);padding-top:28px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 4%}
+.plates figure:first-child{grid-column:1/-1}
+.plates img{display:block;width:100%;height:auto;max-height:none;margin:0 0 16px}
+.plates figure:not(:first-child) img{aspect-ratio:.74;object-fit:contain;object-position:center bottom}
+.plates figcaption{font:15px/1.4 var(--sans)}
+.plates small,.plates span,.plates cite{display:block}
+.plates small{font-weight:bold;text-transform:uppercase;letter-spacing:.055em;color:var(--olive)}
+.plates cite{font:italic 22px/1.16 var(--text);margin:6px 0 8px}
+.specimen{display:flex;flex-wrap:wrap;gap:0 1em;font-size:clamp(28px,3.5vw,44px)}
+.specimen b{font-family:var(--sans);letter-spacing:-.055em}
+@media(max-width:700px){
+ .plates{grid-template-columns:1fr}
+ .plates figure:not(:first-child) img{aspect-ratio:auto;max-height:58vh;object-position:left center}
+ .colophon a:first-child{width:100%}
+}

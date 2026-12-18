@@ -7,6 +7,12 @@ const paint = ([outer,inner])=>'linear-gradient('+outer+' 50%,'+inner+' 50%)'
 const [bio,after] = p.bio.split('CIM')
 const name='Maggie Zheng'
 import {features,edition,rows} from '../lib/news.mjs'
+const artworks=[
+ ['Home','./assets/flowers.jpg','Flowers in a Bowl','Jan Brueghel the Elder','c. 1615','Museo Nacional del Prado, Madrid'],
+ ['Top 10 Books','./media/books.jpg','Compartment C, Car 293','Edward Hopper','1938',''],
+ ['Top 10 Films','./media/films.jpg','Audience at the premiere of Bwana Devil','J. R. Eyerman','1952','LIFE'],
+ ['Top 10 Albums','./media/music.jpg','Broadway Boogie Woogie','Piet Mondrian','1942–43','The Museum of Modern Art, New York']
+]
 const lead=features.slice(0,4)
 const coverRatio=item=>Math.max(.68,Math.min(1.2,ratio(item.cover)))
 const columns=lead.map(item=>coverRatio(item)+'fr').join(' ')
@@ -64,9 +70,26 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
  return (
  <Row href={item.href}><span>{item.label}</span><strong>{item.headline}</strong><span>{item.date}</span></Row>
  )})}</div>}
-<div class="colophon"><a href="#about">{name}</a><button type="button" id="toTop">Back to top ↑</button></div>
+<div class="colophon"><a href="#about">{name}</a><a href="#colophon">Colophon</a><button type="button" id="toTop">Back to top ↑</button></div>
 </div></div>
 </section>
+<article class="reading credits" hidden data-page="colophon">
+<h1>Colophon</h1>
+<h2>Artwork</h2>
+<div class="plates">
+{artworks.map(([place,src,work,artist,year,credit])=>
+ <figure>
+  <img src={src} alt={work} loading="lazy"/>
+  <figcaption><small>{place}</small><cite>{work}</cite>{artist}, {year}{credit&&<span>{credit}</span>}</figcaption>
+ </figure>)}
+</div>
+<section><h2>Typography</h2><div class="specimen"><b>Helvetica</b> <i>Bodoni Moda</i></div></section>
+<section><h2>Design References</h2>
+<p>I saw <i>Flowers in a Bowl</i> at the Museum of Art Pudong in Shanghai. The colour code on the index button is a nod to Peter Saville’s sleeve for New Order’s <i>Power, Corruption &amp; Lies</i>.</p>
+<p>The official websites of George Harrison and The Beatles inspired the arrangement of the cover and News.</p>
+</section>
+<a class="return" href="#cover">← Home</a>
+</article>
 <section data-page="index" class="full index" hidden>
 <span class="identity" aria-hidden="true">{name}</span>
 <img class="painting" src="./assets/flowers.jpg" alt=""/>

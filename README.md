@@ -68,3 +68,7 @@ Article body.
 ## Credits
 
 Jan Brueghel the Elder, [Flowers in a Bowl](https://commons.wikimedia.org/wiki/File:Jan_Brueghel_(I)_-_Flowers_in_a_bowl.jpg). Bodoni Moda is distributed under the SIL Open Font License in public/assets/OFL.txt. The portrait, university mark, video images and other third-party assets retain their respective rights.
+
+## Poetry in Notes
+
+Copy `content/notes/poetry-template.md` to a new file such as `content/notes/river.md`. Keep the `Poetry` tag to turn single line breaks into verse lines. Leave a blank line between stanzas. Use `lang: en` for English. Credit the author and translator where applicable. Set `draft: false` to include the note in Notes and News. Drafts committed to this public repository are still readable on GitHub.

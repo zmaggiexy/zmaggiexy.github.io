@@ -64,7 +64,8 @@ function docs(type){
    if(meta.draft!==false&&root==='content')return
    if(!meta.title||type==='reviews'&&!topics.slice(0,3).includes(meta.category))throw Error('Invalid metadata: '+n)
    cover(meta)
-   const html=marked.parse(m[2]).replace(/<img src="([^"]+)"/g,(_,f)=>{
+   const verse=type==='notes' && meta.tags?.includes('Poetry')
+   const html=marked.parse(m[2],{breaks:!!verse}).replace(/<img src="([^"]+)"/g,(_,f)=>{
     if(f.startsWith('https://'))return _
     const name=decodeURIComponent(f)
     media.add(name)
