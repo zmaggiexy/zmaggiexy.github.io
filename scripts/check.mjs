@@ -10,6 +10,11 @@ if(process.argv.includes('--production')){
  assert(!html.includes('data-demo="yes"'))
  assert(!html.includes('Guitar Physics Master'))
  assert(!html.includes('notes-newton'))
- assert(!fs.existsSync('dist/media/gallery-0.jpg'))
+ const photos=fs.readdirSync('content/gallery').filter(name=>/\.(png|jpe?g|webp|avif)$/i.test(name))
+ const rendered=Array.from(html.matchAll(/data-photo="\d+"/g))
+ assert.equal(rendered.length,photos.length,'Gallery photo count differs from content/gallery')
+ for(const file of photos){
+   assert(html.includes('src="./media/'+encodeURIComponent('gallery-'+file)+'"'),file)
+ }
 }
 console.log('Checked',pages.size,'pages and all internal links.')

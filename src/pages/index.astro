@@ -126,7 +126,7 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
  <img loading="lazy" src={'./media/'+item.cover} alt=""/>}
 {item.tracks && !item.cover ? <Fragment>Playlist<span class="visually-hidden">{' · '+item.title}</span></Fragment> : item.title}</a>)}
 {!shelves[i].length&&<p>No selections yet.</p>}</div>:
-<div class="gallery">{gallery.map((g,k)=><button type="button" data-photo={k} aria-label={g.caption||'Photograph '+(k+1)} style={'--ar:'+ratio(g.name)}><img src={'./media/'+g.name} alt={g.caption}/>{g.caption}</button>)}{!gallery.length&&<p>No photographs yet.</p>}</div>}
+<div class="gallery">{gallery.map((g,k)=><button type="button" data-photo={k} aria-label={g.caption||'Photograph '+(k+1)} style={'--ar:'+ratio(g.name)}><img src={'./media/'+encodeURIComponent(g.name)} alt={g.caption}/>{g.caption}</button>)}{!gallery.length&&<p>No photographs yet.</p>}</div>}
 </section>)}
 {topics.slice(0,3).map(t=><section class="wrap top" data-page={'top-'+t} hidden>
 <header><a class="back" href={'#'+t}>← {title(t)}</a><h1>Top 10</h1></header>
