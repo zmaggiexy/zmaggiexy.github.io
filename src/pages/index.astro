@@ -6,7 +6,7 @@ import client from '../app.js?raw'
 const paint = ([outer,inner])=>'linear-gradient('+outer+' 50%,'+inner+' 50%)'
 const [bio,after] = p.bio.split('CIM')
 const name='Maggie Zheng'
-import {features,edition} from '../lib/news.mjs'
+import {features,edition,rows} from '../lib/news.mjs'
 const lead=features.slice(0,4)
 const coverRatio=item=>Math.max(.68,Math.min(1.2,ratio(item.cover)))
 const columns=lead.map(item=>coverRatio(item)+'fr').join(' ')
@@ -59,9 +59,11 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
  <div class="meta"><span>{item.label}</span><span>{item.date}</span></div>
  <h2>{item.headline}</h2>
 </a>)}</div>
-{features.length>4&&<div class="earlier">{features.slice(4).map(item=>
- <a href={item.href}><span>{item.label}</span><strong>{item.headline}</strong><span>{item.date}</span></a>
-)}</div>}
+{rows.length>0&&<div class="earlier">{rows.map(item=>{
+ const Row=item.href ? 'a' : 'div'
+ return (
+ <Row href={item.href}><span>{item.label}</span><strong>{item.headline}</strong><span>{item.date}</span></Row>
+ )})}</div>}
 <div class="colophon"><a href="#about">{name}</a><button type="button" id="toTop">Back to top ↑</button></div>
 </div></div>
 </section>

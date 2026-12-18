@@ -1,6 +1,8 @@
 import {execFileSync} from 'node:child_process'
-import {existsSync,statSync} from 'node:fs'
+import {existsSync,statSync,readFileSync} from 'node:fs'
 import {playlists, ranks, topics, title, notes, reviews} from './data.mjs'
+
+import {parse} from 'yaml'
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
 // Pages checks out a single commit. Read the original publication dates even on a fresh runner.
@@ -31,8 +33,14 @@ const articles=[...notes,...reviews].map(item=>({
  headline:item.title,href:'#'+item.id,cover:item.cover,time:published(item.source)
 }))
 export const features=[...articles,...mixes,...collections].sort((a,b)=>b.time-a.time)
-const latest=Math.max(...features.map(f=>f.time))
-export const edition=features.length?localDate(latest,{month:'long',year:'numeric'}):''
+const updates=(parse(readFileSync('content/news.yml','utf8')) || []).map(({month,label,headline})=>{
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!label||!headline)throw Error('Invalid update in content/news.yml')
+ const time=Date.parse(month+'-01T00:00:00+08:00')
+ return {time,label,headline,date:localDate(time,{month:'short',year:'numeric'})}
+})
+export const rows=[...features.slice(4),...updates].sort((a,b)=>b.time-a.time)
+const latest=Math.max(...features.concat(updates).map(f=>f.time))
+export const edition=Number.isFinite(latest)?localDate(latest,{month:'long',year:'numeric'}):''
 for(const f of features){
  f.date=localDate(f.time,{day:'numeric',month:'short',...(localDate(f.time,{year:'numeric'})===localDate(latest,{year:'numeric'})?{}:{year:'numeric'})})
 }

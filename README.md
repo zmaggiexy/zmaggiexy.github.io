@@ -26,6 +26,8 @@ Commit to `main`. Each playlist gets a cover and its own tracklist under [Essent
 
 Published notes, reviews, playlists and Top 10 lists appear newest first. The first four entries have covers. Earlier entries remain linked below. Photos, videos and projects stay in their own sections. Use `draft: false` to publish an article. Dates use Hong Kong time and follow the first publication commit, so corrections do not push old work to the top. The original playlist retains its date in `content/site.yml`.
 
+Add personal updates to `content/news.yml` with a month (`YYYY-MM`), label and headline. They appear as text below the four covers, sorted together with earlier links.
+
 ## Local build
 
 Use Node.js 24 and pnpm 11.25.0.
