@@ -20,7 +20,7 @@ In [content/playlists](https://github.com/zmaggiexy/zmaggiexy.github.io/tree/mai
 2. Another song - Another artist
 ```
 
-Commit to `main`. Each playlist gets a cover and its own tracklist under [Essentials → Music](https://zmaggiexy.github.io/#music). The original featured playlist stays in `content/site.yml` and keeps its News slot.
+Commit to `main`. Each playlist gets a cover and its own tracklist under [Essentials → Music](https://zmaggiexy.github.io/#music). News features the newest playlist alongside the three Top 10 lists. Publication dates use the first commit adding each playlist or collection cover, in Hong Kong time. Editing an existing file keeps its date. The original playlist retains its publication date in `content/site.yml`.
 
 ## Local build
 

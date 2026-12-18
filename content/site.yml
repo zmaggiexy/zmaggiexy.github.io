@@ -96,6 +96,7 @@ music:
     cover: music-10-berlin.webp
 playlist:
   id: playlist
+  published: '2026-12-18'
   title: Of Laughter And Forgetting
   tracks:
     - title: A Whiter Shade of Pale (Live At Fillmore West)

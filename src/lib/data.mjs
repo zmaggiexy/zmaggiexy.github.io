@@ -43,7 +43,7 @@ const extraPlaylists=list(playlistDir).filter(f=>/\.txt$/i.test(f)).map(file=>{
   tracks.push({title:match[1].trim(),by:match[2].trim()})
  }
  if(!tracks.length||id==='playlist-')throw Error('Missing playlist name or tracks in '+file)
- return {id,title,tracks}
+ return {id,title,tracks,source:path.join(playlistDir,file)}
 })
 export const playlists=[playlist,...extraPlaylists].filter(Boolean)
 if(new Set(playlists.map(p=>p.id)).size!==playlists.length)throw Error('Duplicate playlist name')

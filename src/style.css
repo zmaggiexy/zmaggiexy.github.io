@@ -175,14 +175,13 @@ body:has(dialog[open]){overflow:hidden}
 .down svg{width:.65em;height:.8em}
 .index .identity{visibility:hidden;pointer-events:none;z-index:1}
 @media(prefers-reduced-motion:no-preference){.index.arriving .identity{animation:dismiss-stamp .16s ease-in}}
-.bulletin{background:var(--paper);color:var(--ink);padding:clamp(45px,5vw,90px) var(--edge) 94px}
+.bulletin{min-height:100vh;min-height:100dvh;background:var(--paper);color:var(--ink);padding:clamp(45px,5vw,90px) var(--edge) 94px}
 .edition{max-width:1600px;margin:auto}
 .edition-head,.colophon,.meta{display:flex;align-items:baseline;justify-content:space-between}
 .edition-head{margin-bottom:clamp(24px,2.6vw,49px);padding-bottom:18px;border-bottom:1px solid}
 .edition h1{font-size:clamp(62px,7.5vw,128px);line-height:1;letter-spacing:-.03em;color:inherit}
 .edition-head span{font:400 clamp(15px,1.38vw,24px)/1 var(--sans);letter-spacing:-.025em}
 .features{display:grid;grid-template-columns:1fr .877fr .743fr 1fr;gap:clamp(16px,2.1vw,40px)}
-.features.videos{grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #3334;padding-top:clamp(28px,3.2vw,56px);margin-top:clamp(30px,4vw,70px)}
 .feature{display:block;min-width:0;container-type:inline-size;text-decoration:none!important}
 .feature img{width:100%;height:auto}
 .feature .sleeve{margin:0;background:#f2e4c9;font:italic 15cqw/1.03 Bodoni,Georgia,serif;letter-spacing:-.05em}
@@ -200,8 +199,7 @@ body:has(dialog[open]){overflow:hidden}
  .full .stamp{top:5%;font-size:clamp(14px,3.85vw,19px)}
  .front .down{bottom:max(9%,74px)}
  .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 15px}
- .features:not(.videos) img{height:100cqw;object-fit:contain;object-position:left bottom}
- .features.videos{grid-template-columns:1fr}
+ .features img{height:100cqw;object-fit:contain;object-position:left bottom}
  .meta{font-size:11px;margin:12px 0 6px}
  .feature h2{font-size:clamp(18px,4.8vw,26px)}
  .colophon{font-size:14px}
