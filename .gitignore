@@ -9,5 +9,3 @@ Preview.html
 .DS_Store
 examples/
 content/notes/template.md
-
-.github/workflows/pages.yml

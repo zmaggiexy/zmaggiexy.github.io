@@ -3,6 +3,14 @@
 Maggie's personal website, built with Astro and served by GitHub Pages.
 The clock displays Hong Kong time. Navigation, writing and image viewing run in the browser.
 
+## Add a photo from GitHub
+
+1. Open [content/gallery](https://github.com/zmaggiexy/zmaggiexy.github.io/tree/main/content/gallery) and select **Add file → Upload files**.
+2. Add JPG, JPEG, PNG, WebP or AVIF images directly in this folder. A matching text file such as `Rocky.txt` supplies the caption for `Rocky.jpg`. Original uploads and their metadata are public.
+3. Commit to `main`. Follow the [deployment](https://github.com/zmaggiexy/zmaggiexy.github.io/actions/workflows/pages.yml) and open the [Gallery](https://zmaggiexy.github.io/#gallery) once it succeeds.
+
+Photos appear in filename order. Delete or replace files in the same folder to update the gallery.
+
 ## Local build
 
 Use Node.js 24 and pnpm 11.25.0.
@@ -17,7 +25,7 @@ Open the address printed by the preview server. The static output also works in 
 
 ## Publishing
 
-GitHub Pages serves the generated docs directory on main. Run `pnpm pages` and commit docs together with source changes. The build refuses to publish a preview. This deployment uses a static snapshot of contributions. Refresh data before rebuilding to update the graph.
+Every push to `main` runs the Pages workflow. It refreshes the contribution graph, builds the site with Astro, checks links and gallery images, and publishes only `dist`. The checked-in `docs` folder is an older snapshot. Leave it untouched. To rebuild without making changes, open Actions and run the Pages workflow on `main`.
 
 ## Editing
 
