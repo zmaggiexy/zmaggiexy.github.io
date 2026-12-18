@@ -19,7 +19,7 @@ const profile=read('content/Profile.txt').split(/\r?\n/)
 const details=profile.filter(x=>x.includes(' — ')).map(s=>s.split(' — ')[1])
 export const person={name:profile[0],bio:profile[2],school:profile[5],degree:details[0],start:details[1],end:details[2],mail:details[3],linkedin:'https://'+details[4].replace(/^https?:\/\//,''),github:details[5]}
 export const days=JSON.parse(read('content/activity.json'))
-export const palette=['#3A5163','#8FAFBA','#84D0C5','#F3CF71','#FF9259']
+export const palette=['#E4C7C5','#AAB997','#77916B','#4D6A50','#263F36']
 export const date=(s,monthOnly=false)=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',month:'short',...monthOnly?{}:{year:'numeric',day:'numeric'}})
 export const projects=obtain('projects')
 const feed=read('content/Videos.txt')

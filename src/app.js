@@ -80,7 +80,10 @@ indexPage.prepend(stamp)
 function route(){
  let key
  try{key=decodeURIComponent(location.hash.slice(1))}catch{}
+ if(key==='bilibili')key='videos'
+ const news=key==='news'
  if(!pages.has(key))key='cover'
+ if(key==='cover'&&current===key){window.scrollTo(0,news?$('#headlines').offsetTop:0);return}
  if(current===key)return
  if(current)memory.set(current,scrollY)
  const entering=current==='cover'&&key==='index'
@@ -90,11 +93,12 @@ function route(){
  dialog.close()
  for(const [id,el] of pages)el.hidden=key!==id
  const el=pages.get(key)
- $('.mini').hidden=el.matches('.reading,.full,.top')
- const heading=el.querySelector('h1')?.textContent
+ $('.mast').hidden=el.matches('.full')
+ const heading=key==='cover'?'Maggie Zheng':el.querySelector('h1')?.textContent
  document.title=(document.body.dataset.demo==='yes'?'Preview · ':'')+(heading|| (key==='index'?'Index':'Flowers in a Bowl'))
  sizeGrid()
  el.tabIndex=-1;el.focus({preventScroll:true})
+ if(key==='cover')memory.set('cover',news?$('#headlines').offsetTop:0)
  window.scrollTo(0,memory.get(key)||0)
 }
 window.addEventListener('hashchange',route)
@@ -106,6 +110,54 @@ document.addEventListener('keydown',e=>{
    if(target)target.click()
    else if(current!=='cover')location.hash=current==='index'?'cover':'index'
  }
- if(e.key==='Enter'&&current==='cover')location.hash='index'
+ if(e.key==='Enter'&&current==='cover'&&scrollY<innerHeight*0.5&&!e.target.closest('button,a'))location.hash='index'
 })
 $('.index').addEventListener('click',e=>{if(!e.target.closest('a'))location.hash='cover'})
+
+const motion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'
+$('.down').onclick=()=>window.scrollTo({top:$('#headlines').offsetTop,behavior:motion()})
+$('#toTop').onclick=()=>window.scrollTo({top:0,behavior:motion()})
+
+$('#openNews').onclick=()=>{location.hash='news'}
+
+// Keep wheel, keyboard and touch scrolling native. Only the cover yields and settles.
+{
+ const sheet=$('#headlines'), front=$('.front')
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+ let touched=false, timer, lastY=0, direction=1
+ function settle(){
+   if(current!=='cover'||reduce.matches||touched)return
+   const h=sheet.offsetTop,y=scrollY
+   if(y<=1||y>=h-1)return
+   const threshold=Math.min(142,h*.17)
+   const reveal=direction>0 ? y>=threshold : y>h-threshold
+   window.scrollTo({top:reveal?h:0,behavior:'smooth'})
+ }
+ function paint(){
+   clearTimeout(timer)
+   if(current!=='cover'||reduce.matches)return
+   const h=sheet.offsetTop,y=Math.max(0,scrollY)
+   if(y!==lastY)direction=Math.sign(y-lastY)
+   lastY=y
+   const p=Math.min(1,y/h)
+   // Slow the leading edge, then bring it level with the real document at News.
+   const lag=.82*h*p*(1-p)**3
+   sheet.style.setProperty('--lag',lag+'px')
+   front.style.setProperty('--shade',String(.32*p))
+   front.style.setProperty('--hint',String(Math.max(0,1-7*p)))
+   if(!touched&&y>1&&y<h-1)timer=setTimeout(settle,150)
+ }
+ function release(){if(touched){touched=false;paint()}}
+ window.addEventListener('pointerdown',()=>{touched=true;clearTimeout(timer)},{passive:true})
+ window.addEventListener('pointerup',release,{passive:true})
+ window.addEventListener('pointercancel',release,{passive:true})
+ window.addEventListener('touchstart',()=>{touched=true;clearTimeout(timer)},{passive:true})
+ window.addEventListener('touchmove',()=>{touched=true;clearTimeout(timer)},{passive:true})
+ window.addEventListener('touchend',release,{passive:true})
+ window.addEventListener('touchcancel',release,{passive:true})
+ window.addEventListener('scroll',paint,{passive:true})
+ window.addEventListener('resize',paint)
+ window.addEventListener('hashchange',paint)
+ reduce.addEventListener('change',paint)
+ paint()
+}

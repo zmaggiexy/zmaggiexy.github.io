@@ -5,6 +5,13 @@ import '../style.css'
 import client from '../app.js?raw'
 const paint = ([outer,inner])=>'linear-gradient('+outer+' 50%,'+inner+' 50%)'
 const [bio,after] = p.bio.split('CIM')
+const name='Maggie Zheng'
+const features=[
+ ...(playlist ? [{label:'Playlist',headline:playlist.title,href:playlist.url||'#'+playlist.id,cover:playlist.cover}] : []),
+ ...topics.slice(0,3).filter(t=>ranks[t].length).map(t=>({
+   label:title(t),headline:'My Top 10 '+(t==='music'?'Albums':title(t)),href:'#top-'+t,cover:t+'.jpg'
+ }))
+]
 const weeks=days.at(-1)[2]+1
 const count=days.reduce((acc,d)=>acc+d[4],0)
 const shelves=topics.slice(0,3).map(t=>[
@@ -15,10 +22,10 @@ const shelves=topics.slice(0,3).map(t=>[
 ])
 ---
 <!doctype html>
-<html lang="en" style="background-color:#233343;color:#fff8e9">
+<html lang="en">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"/>
-<title>{demo?'Preview · Flowers in a Bowl':'Flowers in a Bowl'}</title>
+<title>{demo?'Preview · '+name:name}</title>
 {demo&&<meta name="robots" content="noindex,nofollow"/>}
 <style is:inline>
 html,body{min-height:100%;background:#233343;color:#fff8e9}
@@ -30,16 +37,40 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 </style>
 <link rel="icon" href="data:,"/>
 </head>
-<body style="background-color:#233343;color:#fff8e9;margin:0" data-demo={demo?'yes':'no'}>
-<a class="mini" hidden href="#index" aria-label="Return to index"><svg viewBox="-24 -24 48 48" aria-hidden="true">
+<body data-demo={demo?'yes':'no'}>
+<nav class="mast" hidden aria-label="Site">
+<a class="label" href="#cover">{name.toUpperCase()}</a>
+<button type="button" id="openNews">News</button>
+<a class="mini" href="#index" aria-label="Return to index"><svg viewBox="-24 -24 48 48" aria-hidden="true">
 {marks.map(([a,b],i)=><g transform={'rotate('+i*30+')'}><rect x="-1.6" y="-23" width="3.2" height="4.5" fill={a}/><rect x="-1.6" y="-18.5" width="3.2" height="4.5" fill={b}/></g>)}
-<path d="M -5 9 L0 0 L8 3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></a>
+<path d="M -5 9 L0 0 L8 3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg><span>Index</span></a>
+</nav>
 <main>
 <section data-page="cover" class="full cover">
+<div class="front">
 <img class="painting" src="./assets/flowers.jpg" alt="" fetchpriority="high"/>
-<a href="#index" aria-label="Enter"><span class="stamp"><span class="chips">{marks.slice(0,6).map(m=><i style={{background:paint(m)}}></i>)}</span>Enter</span></a>
+<a class="entry" href="#index" aria-label="Index"><span class="stamp"><span class="chips">{marks.slice(0,6).map(m=><i style={{background:paint(m)}}></i>)}</span>Index</span></a>
+<a class="identity" href="#about" aria-label={'About '+name}>{name}</a>
+<button class="down" type="button" aria-controls="headlines">News <svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0v19m-7-7 7 7 7-7" stroke="currentColor" fill="none" stroke-width="1.35"/></svg></button>
+</div>
+<div class="bulletin" id="headlines"><div class="edition">
+<div class="edition-head"><h1>News</h1><span>December 2026</span></div>
+<div class="features">{features.map(item=><a class="feature" href={item.href}>
+ {item.cover ? <img src={'./media/'+item.cover} alt=""/> :
+ <span class="sleeve" aria-hidden="true"><span class="chips">{marks.slice(0,6).map(m=><i style={{background:paint(m)}}></i>)}</span><span>{item.headline}</span></span>}
+ <div class="meta"><span>{item.label}</span><span>18 Dec</span></div>
+ <h2>{item.headline}</h2>
+</a>)}</div>
+<div class="features videos">{videos.slice(0,2).map(v=><a class="feature" href={v.url||'#videos'}>
+ <img src={'./media/'+v.cover} alt=""/>
+ <div class="meta"><span>Video</span><span>17 Dec</span></div>
+ <h2>{v.title.replace(' | ',' — ')}</h2>
+</a>)}</div>
+<div class="colophon"><a href="#about">{name}</a><button type="button" id="toTop">Back to top ↑</button></div>
+</div></div>
 </section>
 <section data-page="index" class="full index" hidden>
+<span class="identity" aria-hidden="true">{name}</span>
 <img class="painting" src="./assets/flowers.jpg" alt=""/>
 <nav class="dial" aria-label="Index">
 <svg aria-label="Hong Kong time" viewBox="-390 -390 780 780">
@@ -49,7 +80,7 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 </g>)}
 <g class="hands" stroke="currentColor"><path class="hour"/><path class="minute"/></g>
 </svg>
-{['Projects','Notes','Essentials','Bilibili','About Me'].map((t,i)=><a href={'#'+['projects','notes','books','bilibili','about'][i]}>{t}</a>)}
+{['Projects','Notes','Essentials','Videos','About Me'].map((t,i)=><a href={'#'+['projects','notes','books','videos','about'][i]}>{t}</a>)}
 </nav>
 </section>
 <section data-page="about" class="about" hidden>
@@ -63,7 +94,7 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 </div>
 </section>
 <section data-page="projects" class="wrap" hidden>
-<header class="unlined"><h1>Projects</h1><a class="out" href={p.github}>@{p.github.split('/').pop()}</a></header>
+<header class="projects-head"><h1>Projects</h1><a class="out" href={p.github}>@{p.github.split('/').pop()}</a></header>
 <div class="cards">{projects.map(item=><a href={item.url} class="project">
 {item.cover&&<img src={'./media/'+item.cover} alt=""/>}
 <div><h2 class="out">{item.title}</h2><p>{item.description}</p><small>{item.tech}</small></div></a>)}</div>
@@ -82,8 +113,8 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 {notes.length?<div class="notelist"><nav class="filters">{['All',...tags].map(t=><button type="button" data-filter={t} aria-pressed={t==='All'?'true':'false'}><i style={{background:t==='All'?'linear-gradient(90deg,#8ed8f8 20%,#33bcad 20% 40%,#f6adcd 40% 60%,#ff9453 60% 80%,#c0acf9 80%)':tagColor(t)}}></i>{t}<small>{notes.filter(n=>t==='All'||n.tags.includes(t)).length}</small></button>)}</nav>
 <div>{notes.map(n=><a class="noterow" data-tags={JSON.stringify(n.tags)} href={'#'+n.id}><span>{n.title}</span><span class="marks" aria-label={n.tags.join(', ')}>{n.tags.map(t=><i title={t} style={{background:tagColor(t)}}></i>)}</span></a>)}</div></div>:<p>No notes yet.</p>}
 </section>
-<section data-page="bilibili" class="wrap" hidden>
-<header><h1>Bilibili</h1>{channel&&<a class="out" href={channel}>View profile</a>}</header>
+<section data-page="videos" class="wrap" hidden>
+<header><h1>Videos</h1>{channel&&<a class="out" href={channel}>View profile</a>}</header>
 <div class="cards">{videos.map(v=><a class="video" href={v.url||undefined}>
 <img alt="" src={'./media/'+v.cover}/><h2 class:list={{out:v.url}}>{v.title}</h2></a>)}</div>
 {!videos.length&&<p>No videos yet.</p>}
