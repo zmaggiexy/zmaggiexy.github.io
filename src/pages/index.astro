@@ -88,13 +88,23 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 </section>
 {topics.map((t,i)=><section class="wrap" hidden data-page={t}>
 <header><h1>Essentials</h1><nav>{topics.map(s=><a href={'#'+s} aria-current={s===t?'page':undefined}>{title(s)}</a>)}</nav></header>
-{i < 3 ?<div class="shelf">{shelves[i].map(item=><a href={item.url||'#'+item.id} style={'--ar:'+ratio(item.cover)}><img src={'./media/'+item.cover} alt=""/>{item.title}</a>)}
+{i < 3 ?<div class="shelf">{shelves[i].map(item=><a href={item.url||'#'+item.id} style={'--ar:'+ratio(item.cover)}>{item.tracks && !item.cover ?
+ <span class="sleeve" aria-hidden="true"><span class="chips">{marks.slice(0,6).map(m=><i style={{background:paint(m)}}></i>)}</span><span>{item.title}</span></span> :
+ <img loading="lazy" src={'./media/'+item.cover} alt=""/>}
+{item.tracks && !item.cover ? <Fragment>Playlist<span class="visually-hidden">{' · '+item.title}</span></Fragment> : item.title}</a>)}
 {!shelves[i].length&&<p>No selections yet.</p>}</div>:
 <div class="gallery">{gallery.map((g,k)=><button type="button" data-photo={k} aria-label={g.caption||'Photograph '+(k+1)} style={'--ar:'+ratio(g.name)}><img src={'./media/'+g.name} alt={g.caption}/>{g.caption}</button>)}{!gallery.length&&<p>No photographs yet.</p>}</div>}
 </section>)}
 {topics.slice(0,3).map(t=><section class="wrap top" data-page={'top-'+t} hidden>
 <header><a class="back" href={'#'+t}>← {title(t)}</a><h1>Top 10</h1></header>
-{ranks[t].map((r,i)=><div class="rank"><em>{String(i+1).padStart(2,'0')}</em><img src={'./media/'+r.cover} alt=""/><div><h2>{r.title}</h2><span>{r.by}</span>{r.comment&&<p>{r.comment}</p>}</div></div>)}</section>)}
+{ranks[t].map((r,i)=><div class="rank"><em>{String(i+1).padStart(2,'0')}</em><img loading="lazy" src={'./media/'+r.cover} alt=""/><div><h2>{r.title}</h2><span>{r.by}</span>{r.comment&&<p>{r.comment}</p>}</div></div>)}</section>)}
+{playlist?.tracks?.length>0&&<section class="wrap top tracklist" data-page={playlist.id} hidden>
+<header><a class="back" href="#music">← Music</a><h1>{playlist.title}</h1></header>
+<ol>{playlist.tracks.map((track,i)=><li>
+<em aria-hidden="true">{String(i+1).padStart(2,'0')}</em>
+<span>{track.title}</span><span class="artist">{track.by}</span>
+</li>)}</ol>
+</section>}
 {[...notes,...reviews].map(n=><article hidden data-page={n.id} class="reading" lang={n.lang||'zh-CN'}>
 <a href={'#'+(n.category||'notes')} class="return">← {title(n.category||'notes')}</a>
 <h1>{n.title}</h1>

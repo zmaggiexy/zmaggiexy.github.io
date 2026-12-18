@@ -26,6 +26,7 @@ All tracked files are public. Keep private drafts, unpublished photographs and c
 - Update the contact details and biography in `content/Profile.txt`.
 - List Bilibili videos in `content/Videos.txt`, one canonical link per line. Refresh the cache before committing new videos.
 - Edit `content/site.yml` for projects, ranked books, films, music and the playlist. Use the fields title, url, description, tech and cover for projects. For ranked works, use title, by, cover and an optional comment. Supply a collection cover named books.jpg, films.jpg or music.jpg in content/media before adding a ranking.
+- To add a short review, put a `comment: |-` line under the relevant cover in `content/site.yml` and indent the text two spaces further. Omit the field until the review is ready. The playlist uses an ordered list of tracks with `title` and `by` under `playlist.tracks`.
 - Add Markdown articles in `content/notes` or `content/reviews`. Use a short filename for the permalink. Articles require the front matter below. Reviews also take a category (books, films or music) and cover filename. Local article images are read from `content/media`.
 - Photos in `content/gallery` appear in filename order. Add an optional plain text file with the same stem for a caption.
 

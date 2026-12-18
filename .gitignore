@@ -9,8 +9,5 @@ Preview.html
 .DS_Store
 examples/
 content/notes/template.md
-content/media/books.jpg
-content/media/music.jpg
-content/media/films.jpg
 
 .github/workflows/pages.yml

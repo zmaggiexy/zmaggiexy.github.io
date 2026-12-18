@@ -83,12 +83,20 @@ header nav{display:flex;gap:clamp(22px,4.8vw,74px);font-size:clamp(22px,2vw,29px
 .shelf,.gallery{display:flex;gap:50px 32px;flex-wrap:wrap}
 .shelf a{font-size:clamp(21px,1.7vw,25px);text-align:center}
 .shelf img,.gallery img{width:100%;aspect-ratio:var(--ar);object-fit:contain;margin-bottom:18px}
+.shelf a{container-type:inline-size}
+.sleeve{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:7%;margin-bottom:18px;background:#f1e6ce;color:var(--blue);text-align:left;font-size:15cqw;line-height:1.03;letter-spacing:-.04em;text-wrap:balance}
+.sleeve .chips{font-size:4.5cqw;align-self:flex-end}
+.visually-hidden{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
 .gallery{gap:32px 21px}
 .gallery button{text-align:left;font-style:italic;font-size:20px;align-self:flex-start}
 .gallery img{margin-bottom:9px}
 .gallery button:hover img{outline:1px solid var(--gold);outline-offset:3px}
 .top header{position:relative;justify-content:center;margin-bottom:0}
 .top .back{position:absolute;left:0;align-self:center}
+.tracklist h1{font-size:clamp(30px,4vw,54px);text-align:center;max-width:calc(100% - 240px);text-wrap:balance}
+.tracklist ol{padding:0;margin:0;list-style:none}
+.tracklist li{display:grid;grid-template-columns:2em 1fr 32%;gap:1em;align-items:baseline;padding:18px 0;border-bottom:1px solid #506270;font-size:clamp(19px,1.65vw,24px)}
+.tracklist .artist{color:var(--dim);text-align:right;font-size:.9em}
 .rank{display:grid;grid-template-columns:7% 15% 1fr;gap:3%;align-items:center;min-height:207px;padding:26px 0;border-bottom:1px solid #506270}
 .rank img{height:150px;object-fit:contain;justify-self:center}
 .rank em{font-size:40px}
@@ -131,7 +139,10 @@ body:has(dialog[open]){overflow:hidden}
  .cards{grid-template-columns:1fr;gap:28px}
  .notelist{display:block}.filters{display:flex;top:55px;background:var(--blue);flex-wrap:wrap;gap:0 13px;margin:0 0 10px}
  .filters button{font-size:16px;width:auto;gap:5px;min-height:40px}.filters small{display:none}.filters i{width:8px;height:12px}
- .shelf,.gallery{gap:26px 14px}.shelf a,.gallery button{font-size:17px}.shelf img{margin-bottom:10px}
+ .shelf,.gallery{gap:26px 14px}.shelf a,.gallery button{font-size:17px}.shelf img,.sleeve{margin-bottom:10px}
+ .tracklist h1{max-width:100%;font-size:clamp(31px,7vw,42px)}
+ .tracklist li{grid-template-columns:1.8em 1fr;gap:3px 8px;padding:14px 0}
+ .tracklist .artist{grid-column:2;text-align:left}
  .activity{font-size:14px}.activity h2{font-size:24px}.legend i{width:9px}.legend{gap:2px}
  .reading{font-size:18px}.reading h1{font-size:32px;line-height:1.4;margin-bottom:26px;padding-bottom:22px}
  .top header{padding-top:20px}.top .back{top:-38px;font-size:20px}.rank{grid-template-columns:28px 20% 1fr;gap:10px;min-height:135px}.rank img{height:auto}.rank em{font-size:22px}.rank h2{font-size:22px}.rank p,.rank span{font-size:16px}

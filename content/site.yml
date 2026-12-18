@@ -1,7 +1,140 @@
 projects: []
-bilibili: ''
+bilibili: ""
 videos: []
-books: []
-films: []
-music: []
-playlist: null
+books:
+  - title: The Great Gatsby
+    by: F. Scott Fitzgerald
+    cover: books-01-the-great-gatsby.webp
+  - title: Of Mice and Men
+    by: John Steinbeck
+    cover: books-02-of-mice-and-men.webp
+  - title: The Waves
+    by: Virginia Woolf
+    cover: books-03-the-waves.webp
+  - title: The Remains of the Day
+    by: Kazuo Ishiguro
+    cover: books-04-the-remains-of-the-day.webp
+  - title: To the Lighthouse
+    by: Virginia Woolf
+    cover: books-05-to-the-lighthouse.webp
+  - title: Stoner
+    by: John Williams
+    cover: books-06-stoner.webp
+  - title: A Streetcar Named Desire
+    by: Tennessee Williams
+    cover: books-07-a-streetcar-named-desire.webp
+  - title: Brideshead Revisited
+    by: Evelyn Waugh
+    cover: books-08-brideshead-revisited.webp
+  - title: "Auden: Poems"
+    by: W. H. Auden
+    cover: books-09-auden-poems.webp
+  - title: Selected Poems
+    by: W. B. Yeats
+    cover: books-10-yeats-poems.webp
+films:
+  - title: Sunset Boulevard
+    by: Billy Wilder
+    cover: films-01-sunset-boulevard.webp
+  - title: Annie Hall
+    by: Woody Allen
+    cover: films-02-annie-hall.webp
+  - title: Metropolis
+    by: Fritz Lang
+    cover: films-03-metropolis.webp
+  - title: Dr. Strangelove
+    by: Stanley Kubrick
+    cover: films-04-dr-strangelove.webp
+  - title: Yi Yi
+    by: Edward Yang
+    cover: films-05-yi-yi.webp
+  - title: The Graduate
+    by: Mike Nichols
+    cover: films-06-the-graduate.webp
+  - title: The Seventh Seal
+    by: Ingmar Bergman
+    cover: films-07-the-seventh-seal.webp
+  - title: Withnail and I
+    by: Bruce Robinson
+    cover: films-08-withnail-and-i.webp
+  - title: Zelig
+    by: Woody Allen
+    cover: films-09-zelig.webp
+  - title: Jules et Jim
+    by: François Truffaut
+    cover: films-10-jules-et-jim.webp
+music:
+  - title: Blonde on Blonde
+    by: Bob Dylan
+    cover: music-01-blonde-on-blonde.webp
+  - title: The Rise and Fall of Ziggy Stardust and the Spiders from Mars
+    by: David Bowie
+    cover: music-02-ziggy-stardust.webp
+  - title: Marquee Moon
+    by: Television
+    cover: music-03-marquee-moon.webp
+  - title: All Things Must Pass
+    by: George Harrison
+    cover: music-04-all-things-must-pass.webp
+  - title: The Stone Roses
+    by: The Stone Roses
+    cover: music-05-the-stone-roses.webp
+  - title: Strangeways, Here We Come
+    by: The Smiths
+    cover: music-06-strangeways-here-we-come.webp
+  - title: Dog Man Star
+    by: Suede
+    cover: music-07-dog-man-star.webp
+  - title: High Land, Hard Rain
+    by: Aztec Camera
+    cover: music-08-high-land-hard-rain.webp
+  - title: The Madcap Laughs
+    by: Syd Barrett
+    cover: music-09-the-madcap-laughs.webp
+  - title: Berlin
+    by: Lou Reed
+    cover: music-10-berlin.webp
+playlist:
+  id: playlist
+  title: Of Laughter And Forgetting
+  tracks:
+    - title: A Whiter Shade of Pale (Live At Fillmore West)
+      by: King Curtis
+    - title: Spartacus Love Theme
+      by: Bill Evans
+    - title: Breakdown
+      by: Suede
+    - title: I’ll Keep It With Mine
+      by: Nico
+    - title: The Streets You Walked Everyday
+      by: James Grant
+    - title: Ballad of Sir Frankie Crisp (Let It Roll)
+      by: George Harrison
+    - title: Androgynous
+      by: The Replacements
+    - title: Lolita Elle
+      by: Jack
+    - title: We Could Send Letters
+      by: Aztec Camera
+    - title: Good Vibrations
+      by: The Beach Boys
+    - title: Autograph
+      by: Bernard Butler
+    - title: Goodbye England (Covered In Snow)
+      by: Laura Marling
+    - title: Yes (Full Version)
+      by: McAlmont & Butler
+    - title: Autumn Almanac
+      by: The Kinks
+    - title: In a Sentimental Mood
+      by: Duke Ellington & John Coltrane
+    - title: Feel
+      by: Syd Barrett
+    - title: Windmills Of Your Mind
+      by: Noel Harrison
+    - title: Tout les garçons et les filles
+      by: Francois Hardy
+    - title: Je n’en connais pas la fin
+      by: Jeff Buckley
+    - title: Have Yourself A Merry Little Christmas
+      by: Judy Garland
