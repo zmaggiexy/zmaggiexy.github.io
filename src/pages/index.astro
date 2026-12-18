@@ -1,5 +1,5 @@
 ---
-import { person as p, demo, marks, days, date, palette, projects, videos, channel, notes, reviews, tags, tagColor, topics, title, ranks, playlist, gallery, ratio } from '../lib/data.mjs'
+import { person as p, demo, marks, days, date, palette, projects, videos, channel, notes, reviews, tags, tagColor, topics, title, ranks, playlist, playlists, gallery, ratio } from '../lib/data.mjs'
 import 'katex/dist/katex.min.css'
 import '../style.css'
 import client from '../app.js?raw'
@@ -16,7 +16,7 @@ const weeks=days.at(-1)[2]+1
 const count=days.reduce((acc,d)=>acc+d[4],0)
 const shelves=topics.slice(0,3).map(t=>[
  ...(ranks[t].length?[{title:'Top 10',id:'top-'+t,cover:t+'.jpg'}]:[]),
- ...(t==='music'&&playlist?[playlist]:[]),
+ ...(t==='music'?playlists:[]),
  ...reviews.filter(r=>r.category===t),
  ...(demo?ranks[t].filter(r=>!reviews.some(n=>n.cover===r.cover)).map(r=>({...r,id:'top-'+t})):[])
 ])
@@ -131,13 +131,13 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 {topics.slice(0,3).map(t=><section class="wrap top" data-page={'top-'+t} hidden>
 <header><a class="back" href={'#'+t}>← {title(t)}</a><h1>Top 10</h1></header>
 {ranks[t].map((r,i)=><div class="rank"><em>{String(i+1).padStart(2,'0')}</em><img loading="lazy" src={'./media/'+r.cover} alt=""/><div><h2>{r.title}</h2><span>{r.by}</span>{r.comment&&<p>{r.comment}</p>}</div></div>)}</section>)}
-{playlist?.tracks?.length>0&&<section class="wrap top tracklist" data-page={playlist.id} hidden>
+{playlists.filter(item=>item.tracks?.length).map(playlist=><section class="wrap top tracklist" data-page={playlist.id} hidden>
 <header><a class="back" href="#music">← Music</a><h1>{playlist.title}</h1></header>
 <ol>{playlist.tracks.map((track,i)=><li>
 <em aria-hidden="true">{String(i+1).padStart(2,'0')}</em>
 <span>{track.title}</span><span class="artist">{track.by}</span>
 </li>)}</ol>
-</section>}
+</section>)}
 {[...notes,...reviews].map(n=><article hidden data-page={n.id} class="reading" lang={n.lang||'zh-CN'}>
 <a href={'#'+(n.category||'notes')} class="return">← {title(n.category||'notes')}</a>
 <h1>{n.title}</h1>

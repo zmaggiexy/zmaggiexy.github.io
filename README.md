@@ -11,6 +11,17 @@ The clock displays Hong Kong time. Navigation, writing and image viewing run in 
 
 Photos appear in filename order. Delete or replace files in the same folder to update the gallery.
 
+## Add a playlist
+
+In [content/playlists](https://github.com/zmaggiexy/zmaggiexy.github.io/tree/main/content/playlists), choose **Add file → Create new file**. Name the file after the playlist, for example `Summer Nights.txt`. Paste one track per line in listening order. Numbers are optional.
+
+```text
+1. Song title - Artist
+2. Another song - Another artist
+```
+
+Commit to `main`. Each playlist gets a cover and its own tracklist under [Essentials → Music](https://zmaggiexy.github.io/#music). The original featured playlist stays in `content/site.yml` and keeps its News slot.
+
 ## Local build
 
 Use Node.js 24 and pnpm 11.25.0.

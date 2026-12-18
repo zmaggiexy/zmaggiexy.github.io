@@ -28,7 +28,25 @@ const linked=[...new Set(feed.match(/BV[a-zA-Z0-9]{10}/g)||[])].map(id=>cache[id
 export const videos=linked.length?linked:obtain('videos')
 export const channel=feed.match(/https:\/\/space\.bilibili\.com\/\d+/)?.[0]||data.bilibili||videos[0]?.owner
 export const ranks=Object.fromEntries(topics.slice(0,3).map(t=>[t,obtain(t).slice(0,10)]))
+// Keep the original playlist and its existing permalink.
 export const playlist=data.playlist
+const playlistDir='content/playlists'
+const extraPlaylists=list(playlistDir).filter(f=>/\.txt$/i.test(f)).map(file=>{
+ const title=path.parse(file).name.replace(/^Playlist\s+-\s+/i,'').trim()
+ const id='playlist-'+title.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')
+ const tracks=[]
+ for(const [i,line] of read(path.join(playlistDir,file)).split(/\r?\n/).entries()){
+  if(!line.trim())continue
+  const row=line.trim().replace(/^\d+[.)]\s+/,'')
+  const match=row.match(/^(.+?)\s+[-–—]\s+(.+)$/u)
+  if(!match)throw Error(file+' line '+(i+1)+' needs Song title - Artist')
+  tracks.push({title:match[1].trim(),by:match[2].trim()})
+ }
+ if(!tracks.length||id==='playlist-')throw Error('Missing playlist name or tracks in '+file)
+ return {id,title,tracks}
+})
+export const playlists=[playlist,...extraPlaylists].filter(Boolean)
+if(new Set(playlists.map(p=>p.id)).size!==playlists.length)throw Error('Duplicate playlist name')
 const media=new Set()
 const sizes=new Map()
 const dir='public/media'
