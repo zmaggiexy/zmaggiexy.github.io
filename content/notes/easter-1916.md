@@ -1,5 +1,5 @@
 ---
-title: "Easter, 1916
+title: "Easter, 1916"
 tags: [Poetry, Yeats]
 lang: en
 draft: false
