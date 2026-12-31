@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 232" width="536" height="232">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse" x="4" y="4">
+      <circle cx="12" cy="12" r="2.6" fill="#ffedbc"/>
+    </pattern>
+    <g id="half">
+      <path d="M40 -8V40H112V16M-8 88H64V136H16M112 88H160V40H208V-8M112 136H160V208H208M64 240V184H112M208 152V88H240M256 216V248" stroke="#232e38" fill="none" stroke-width="14"/>
+      <path d="M16 184V160H88V64H136V16H184V64H232V40H304V64H328" stroke="#ffedbc" stroke-width="5" fill="none"/>
+      <g stroke="#232e38" stroke-width="4" fill="#ffdb73">
+        <circle cx="88" cy="160" r="12"/><circle cx="184" cy="64" r="12"/>
+      </g>
+      <path fill="#ffedbc" d="M10 205v-44l31 10-25 10v24z"/>
+    </g>
+  </defs>
+  <path fill="#c84b3c" d="M0 0h268v232H0z"/>
+  <path fill="#41778c" d="M268 0h268v232H268z"/>
+  <path fill="url(#dots)" d="M0 0h536v232H0z"/>
+  <use href="#half"/>
+  <use href="#half" transform="rotate(180 268 116)"/>
+  <path d="M268 0V232" stroke="#ffedbc" stroke-width="2" stroke-dasharray="6 6"/>
+</svg>

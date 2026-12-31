@@ -1,4 +1,10 @@
-projects: []
+projects:
+  - title: Multi-Agent Search
+    url: https://github.com/zmaggiexy/multi-agent-search
+    cover: multi-agent-search.svg
+    description: Two agents plan up to eight moves ahead in Capture the Flag, coordinating their routes while opponents can slip out of sight.
+    tech: Python · Softmax Expectimax · COMP3270
+    note: "#notes-multi-agent-search-en"
 bilibili: ""
 videos: []
 books:

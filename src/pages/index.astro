@@ -117,9 +117,10 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 </section>
 <section data-page="projects" class="wrap" hidden>
 <header class="projects-head"><h1>Projects</h1><a class="out" href={p.github}>@{p.github.split('/').pop()}</a></header>
-<div class="cards">{projects.map(item=><a href={item.url} class="project">
+<div class="cards">{projects.map(item=><article class="project">
 {item.cover&&<img src={'./media/'+item.cover} alt=""/>}
-<div><h2 class="out">{item.title}</h2><p>{item.description}</p><small>{item.tech}</small></div></a>)}</div>
+<div><h2><a class="out" href={item.url}>{item.title}</a></h2><p>{item.description}</p><small>{item.tech}</small>
+{item.note&&<a class="project-note" href={item.note}>Read the notes →</a>}</div></article>)}</div>
 <a class="activity" href={p.github+'?tab=overview'}><div><h2>GitHub Activity</h2><span>{count} contributions in the last year</span></div>
 <div class="calendar"><div class="cells" style={'--weeks:'+weeks}>
 {days.map(([iso,r,w,l,n])=><>
