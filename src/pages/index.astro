@@ -1,5 +1,5 @@
 ---
-import { person as p, demo, marks, days, date, palette, projects, videos, channel, notes, reviews, tags, tagColor, topics, title, ranks, playlists, gallery, ratio } from '../lib/data.mjs'
+import { person as p, demo, marks, days, date, palette, projects, videos, channel, notes, notePages, reviews, tags, tagColor, topics, title, ranks, playlists, gallery, ratio } from '../lib/data.mjs'
 import 'katex/dist/katex.min.css'
 import '../style.css'
 import client from '../app.js?raw'
@@ -133,7 +133,7 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 <section data-page="notes" class="wrap" hidden>
 <header><h1>Notes</h1></header>
 {notes.length?<div class="notelist"><nav class="filters">{['All',...tags].map(t=><button type="button" data-filter={t} aria-pressed={t==='All'?'true':'false'}><i style={{background:t==='All'?'linear-gradient(90deg,#8ed8f8 20%,#33bcad 20% 40%,#f6adcd 40% 60%,#ff9453 60% 80%,#c0acf9 80%)':tagColor(t)}}></i>{t}<small>{notes.filter(n=>t==='All'||n.tags.includes(t)).length}</small></button>)}</nav>
-<div>{notes.map(n=><a class="noterow" data-tags={JSON.stringify(n.tags)} href={'#'+n.id}><span>{n.title}{n.languageLabel && <small> · {n.languageLabel}</small>}</span><span class="marks" aria-label={n.tags.join(', ')}>{n.tags.map(t=><i title={t} style={{background:tagColor(t)}}></i>)}</span></a>)}</div></div>:<p>No notes yet.</p>}
+<div>{notes.map(n=><a class="noterow" data-tags={JSON.stringify(n.tags)} href={'#'+n.id}><span>{n.title}</span><span class="marks" aria-label={n.tags.join(', ')}>{n.tags.map(t=><i title={t} style={{background:tagColor(t)}}></i>)}</span></a>)}</div></div>:<p>No notes yet.</p>}
 </section>
 <section data-page="videos" class="wrap" hidden>
 <header><h1>Videos</h1>{channel&&<a class="out" href={channel}>View profile</a>}</header>
@@ -160,8 +160,14 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 <span>{track.title}</span><span class="artist">{track.by}</span>
 </li>)}</ol>
 </section>)}
-{[...notes,...reviews].map(n=><article hidden data-page={n.id} class="reading" lang={n.lang||'zh-CN'}>
-<a href={'#'+(n.category||'notes')} class="return">← {title(n.category||'notes')}</a>
+{[...notePages,...reviews].map(n=><article hidden data-page={n.id} class="reading" lang={n.lang||'zh-CN'}>
+{n.versions?.length>1 ? <div class="note-tools">
+ <a href="#notes" class="return" lang="en">← Notes</a>
+ <nav aria-label={n.lang.startsWith('en')?'Language':'语言'}>
+  {n.versions.map(v=><a href={'#'+v.id} lang={v.lang} hreflang={v.lang}
+    aria-current={v.id===n.id?'page':undefined}>{v.lang.startsWith('en')?'English':'中文'}</a>)}
+ </nav>
+</div> : <a href={'#'+(n.category||'notes')} class="return">← {title(n.category||'notes')}</a>}
 <h1>{n.title}</h1>
 <div set:html={n.html}></div>
 </article>)}

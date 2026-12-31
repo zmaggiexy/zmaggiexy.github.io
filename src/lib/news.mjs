@@ -29,8 +29,9 @@ const mixes=playlists.map(p=>({
  time:p.source?published(p.source):Date.parse(p.published)
 }))
 const articles=[...notes,...reviews].map(item=>({
- label:item.id.startsWith('notes-')?['Note',item.languageLabel].filter(Boolean).join(' · '):title(item.category),
- headline:item.title,href:'#'+item.id,cover:item.cover,time:published(item.source)
+ label:item.id.startsWith('notes-')?'Note':title(item.category),
+ headline:item.title,href:'#'+item.id,cover:item.cover,
+ time:item.versions ? Math.min(...item.versions.map(v=>published(v.source))) : published(item.source)
 }))
 export const features=[...articles,...mixes,...collections].sort((a,b)=>b.time-a.time)
 const updates=(parse(readFileSync('content/news.yml','utf8')) || []).map(({month,label,headline})=>{

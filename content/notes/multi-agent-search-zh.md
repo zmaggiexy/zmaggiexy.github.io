@@ -2,7 +2,7 @@
 title: "Multi-agent Search"
 tags: [AI, CS]
 lang: zh-CN
-languageLabel: 中文
+translationKey: multi-agent-search
 draft: false
 ---
 

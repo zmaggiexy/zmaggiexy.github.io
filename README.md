@@ -69,6 +69,10 @@ Article body.
 
 Jan Brueghel the Elder, [Flowers in a Bowl](https://commons.wikimedia.org/wiki/File:Jan_Brueghel_(I)_-_Flowers_in_a_bowl.jpg). Bodoni Moda is distributed under the SIL Open Font License in public/assets/OFL.txt. The portrait, university mark, video images and other third-party assets retain their respective rights.
 
+## Bilingual notes
+
+Give both Markdown files the same `translationKey` (for example, `translationKey: multi-agent-search`). Set `lang: en` on one and `lang: zh-CN` on the other. Each file keeps its own title, text and permalink. Once both are published, Notes and News show one entry that opens in English. The entry uses the tags from both files and the earliest publication date. Readers can switch languages beside the Notes link. A single published version appears without a switch.
+
 ## Poetry in Notes
 
 Copy `content/notes/poetry-template.md` to a new file such as `content/notes/river.md`. Keep the `Poetry` tag to turn single line breaks into verse lines. Leave a blank line between stanzas. Use `lang: en` for English. Credit the author and translator where applicable. Set `draft: false` to include the note in Notes and News. Drafts committed to this public repository are still readable on GitHub.

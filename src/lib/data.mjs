@@ -77,7 +77,20 @@ function docs(type){
  const real=load(root)
  return !real.length&&demo ? load('examples') : real
 }
-export const notes=docs('notes')
+// Group only published translations. Keep each file's original URL.
+const groups=Map.groupBy(docs('notes'),n=>n.translationKey || n)
+export const notes=Array.from(groups,([key,versions])=>{
+ if(versions.length>1){
+  const languages=versions.map(v=>v.lang?.split('-')[0])
+  if(versions.length!==2 || !languages.includes('en') || !languages.includes('zh')){
+   throw Error('Expected one English and one Chinese note for translationKey '+key)
+  }
+  if(languages[0]==='zh')versions.reverse()
+ }
+ const tags=[...new Set(versions.flatMap(v=>v.tags))]
+ return {...versions[0],tags,versions}
+})
+export const notePages=notes.flatMap(({versions})=>versions.map(v=>({...v,versions})))
 export const reviews=docs('reviews')
 export const tags=[...new Set(['Math','CS','AI','Music','Poetry',...notes.flatMap(n=>n.tags)])].filter(t=>notes.some(n=>n.tags.includes(t)))
 const colors=['#8ED8F8','#33BCAD','#F6ADCD','#FF9453','#C0ACF9','#FFEA93']

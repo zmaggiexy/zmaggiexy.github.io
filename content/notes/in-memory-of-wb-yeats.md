@@ -2,6 +2,7 @@
 title: "In Memory of W. B. Yeats"
 tags: [Poetry, Auden]
 lang: en
+translationKey: in-memory-of-wb-yeats
 draft: false
 ---
 

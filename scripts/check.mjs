@@ -9,8 +9,23 @@ assert(html.includes('class="painting"') && html.includes('italic.woff2'))
 const news=html.split('id="headlines"')[1].split('class="colophon"')[0]
 const links=[...news.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
 assert(!links.some(link=>['#gallery','#projects','#videos'].includes(link)||link.includes('bilibili.com/')))
+// Each note is listed once in Notes and News, with translations reachable in both directions.
+const listed=Array.from(html.matchAll(/<a class="noterow"[^>]+href="#([^"]+)"/g),m=>m[1])
+const editions=new Map(Array.from(html.matchAll(/<article [^>]*data-page="(notes-[^"]+)"[^>]*>([\s\S]*?)<\/article>/g),
+ ([,id,body])=>[id,Array.from(body.matchAll(/<a href="#([^"]+)"[^>]*hreflang="([^"]+)"/g),m=>[m[1],m[2]])]))
 for(const id of pages){
- if(/^(notes-|reviews-|playlist($|-))/.test(id))assert(links.includes('#'+id),id)
+ if(/^(reviews-|playlist($|-))/.test(id))assert(links.includes('#'+id),id)
+ if(!id.startsWith('notes-'))continue
+ const versions=editions.get(id)
+ assert(versions,id)
+ if(versions.length){
+  assert.deepEqual(versions.map(([,lang])=>lang.split('-')[0]),['en','zh'],id)
+  assert(versions.some(([target])=>target===id),id)
+  for(const [target] of versions)assert.deepEqual(editions.get(target),versions,id)
+ }
+ const expected=(!versions.length || versions[0][0]===id) ? 1 : 0
+ assert.equal(listed.filter(target=>target===id).length,expected,'Notes: '+id)
+ assert.equal(links.filter(target=>target==='#'+id).length,expected,'News: '+id)
 }
 if(process.argv.includes('--production')){
  assert(!html.includes('data-demo="yes"'))
