@@ -29,7 +29,7 @@ const mixes=playlists.map(p=>({
  time:p.source?published(p.source):Date.parse(p.published)
 }))
 const articles=[...notes,...reviews].map(item=>({
- label:item.id.startsWith('notes-')?'Note':title(item.category),
+ label:item.id.startsWith('notes-')?['Note',item.languageLabel].filter(Boolean).join(' · '):title(item.category),
  headline:item.title,href:'#'+item.id,cover:item.cover,time:published(item.source)
 }))
 export const features=[...articles,...mixes,...collections].sort((a,b)=>b.time-a.time)

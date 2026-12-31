@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="651" viewBox="0 0 720 651" role="img"><title>从开局到执行动作的函数调用图</title><rect width="720" height="651" fill="white"/>
+<path d="M15 32 V50q0 7 7 7H39" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M6 81H714" stroke="#d6dfe4"/>
+<path d="M15 115 V133q0 7 7 7H39" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M39 148 V166q0 7 7 7H63" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M63 181 V199q0 7 7 7H87" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M63 181 V232q0 7 7 7H87" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M39 148 V271q0 7 7 7H63" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M63 286 V304q0 7 7 7H87" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M63 286 V337q0 7 7 7H87" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M63 286 V370q0 7 7 7H87" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M87 385 V403q0 7 7 7H111" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M87 385 V436q0 7 7 7H111" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M87 385 V469q0 7 7 7H111" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M111 484 V502q0 7 7 7H135" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M39 148 V541q0 7 7 7H63" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<path d="M6 572H714" stroke="#d6dfe4"/>
+<path d="M15 606 V624q0 7 7 7H39" stroke="#abbcc9" stroke-width="1.65" fill="none"/>
+<circle cx="15" cy="24" r="5" fill="#23588a"/><text x="28" y="31" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="700">createTeam()</text><text x="430" y="31" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#1b3037">开局创建队伍</text>
+<circle cx="39" cy="57" r="3.5" fill="#23588a"/><text x="52" y="64" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">Runner.__init__()</text><text x="430" y="64" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">初始化两名队员</text>
+<circle cx="15" cy="107" r="5" fill="#23588a"/><text x="28" y="114" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="700">getAction()</text><text x="430" y="114" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#1b3037">引擎请求下一步</text>
+<circle cx="39" cy="140" r="3.5" fill="#23588a"/><text x="52" y="147" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">chooseAction()</text><text x="430" y="147" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">读取当前观测</text>
+<circle cx="63" cy="173" r="3.5" fill="#23588a"/><text x="76" y="180" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">_Arena.__init__()</text><text x="430" y="180" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">首次建图，缓存最短距离</text>
+<circle cx="87" cy="206" r="3.5" fill="#23588a"/><text x="100" y="213" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">_grid_data()</text><text x="430" y="213" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">读取墙壁和地图尺寸</text>
+<circle cx="87" cy="239" r="3.5" fill="#23588a"/><text x="100" y="246" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">_neighbors()</text><text x="430" y="246" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">枚举相邻通路</text>
+<circle cx="63" cy="278" r="3.5" fill="#23588a"/><text x="76" y="285" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="700">_tactical_action()</text><text x="430" y="285" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#1b3037">遍历候选动作</text>
+<circle cx="87" cy="311" r="3.5" fill="#23588a"/><text x="100" y="318" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">risk_weights()</text><text x="430" y="318" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">按比分和时间设置权重</text>
+<circle cx="87" cy="344" r="3.5" fill="#23588a"/><text x="100" y="351" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">_Arena.move()</text><text x="430" y="351" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">模拟一步，生成新局面</text>
+<circle cx="87" cy="377" r="3.5" fill="#23588a"/><text x="100" y="384" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="700">solve()</text><text x="430" y="384" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#1b3037">递归搜索，回传分支价值</text>
+<circle cx="111" cy="410" r="3.5" fill="#23588a"/><text x="124" y="417" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">solve()</text><text x="430" y="417" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">自己和队友，取最大值</text>
+<circle cx="111" cy="443" r="3.5" fill="#23588a"/><text x="124" y="450" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">opponent_distribution()</text><text x="430" y="450" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">对手回合，计算动作概率</text>
+<circle cx="111" cy="476" r="3.5" fill="#23588a"/><text x="124" y="483" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">estimate()</text><text x="430" y="483" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">对手试走或深度截断时估值</text>
+<circle cx="135" cy="509" r="3.5" fill="#23588a"/><text x="148" y="516" font-family="Menlo,monospace" font-size="19.5" fill="#23588a" font-weight="500">food_choices()</text><text x="430" y="516" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="500" fill="#1b3037">查找最近和次近的食物</text>
+<circle cx="63" cy="548" r="3.5" fill="#116a59"/><text x="76" y="555" font-family="Menlo,monospace" font-size="19.5" fill="#116a59" font-weight="700">↩ _tactical_action()</text><text x="430" y="555" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#116a59">比较总分，返回最优动作</text>
+<circle cx="15" cy="598" r="5" fill="#116a59"/><text x="28" y="605" font-family="Menlo,monospace" font-size="19.5" fill="#116a59" font-weight="700">CaptureDomain.successor()</text><text x="430" y="605" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#116a59">引擎接收选中的动作</text>
+<circle cx="39" cy="631" r="3.5" fill="#116a59"/><text x="52" y="638" font-family="Menlo,monospace" font-size="19.5" fill="#116a59" font-weight="700">generateSuccessor()</text><text x="430" y="638" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#116a59">实际走一步，更新对局</text>
+</svg>

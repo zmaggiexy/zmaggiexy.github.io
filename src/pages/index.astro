@@ -133,7 +133,7 @@ html,body{min-height:100%;background:#233343;color:#fff8e9}
 <section data-page="notes" class="wrap" hidden>
 <header><h1>Notes</h1></header>
 {notes.length?<div class="notelist"><nav class="filters">{['All',...tags].map(t=><button type="button" data-filter={t} aria-pressed={t==='All'?'true':'false'}><i style={{background:t==='All'?'linear-gradient(90deg,#8ed8f8 20%,#33bcad 20% 40%,#f6adcd 40% 60%,#ff9453 60% 80%,#c0acf9 80%)':tagColor(t)}}></i>{t}<small>{notes.filter(n=>t==='All'||n.tags.includes(t)).length}</small></button>)}</nav>
-<div>{notes.map(n=><a class="noterow" data-tags={JSON.stringify(n.tags)} href={'#'+n.id}><span>{n.title}</span><span class="marks" aria-label={n.tags.join(', ')}>{n.tags.map(t=><i title={t} style={{background:tagColor(t)}}></i>)}</span></a>)}</div></div>:<p>No notes yet.</p>}
+<div>{notes.map(n=><a class="noterow" data-tags={JSON.stringify(n.tags)} href={'#'+n.id}><span>{n.title}{n.languageLabel && <small> · {n.languageLabel}</small>}</span><span class="marks" aria-label={n.tags.join(', ')}>{n.tags.map(t=><i title={t} style={{background:tagColor(t)}}></i>)}</span></a>)}</div></div>:<p>No notes yet.</p>}
 </section>
 <section data-page="videos" class="wrap" hidden>
 <header><h1>Videos</h1>{channel&&<a class="out" href={channel}>View profile</a>}</header>

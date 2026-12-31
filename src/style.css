@@ -160,6 +160,10 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 .reading .katex{white-space:nowrap}
+/* Preserve the handouts' scrollable tables on narrow screens. */
+[data-page^="notes-multi-agent-search-"] table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.93em;overflow-wrap:normal}
+[data-page^="notes-multi-agent-search-"] :is(th,td){padding:.4em .6em;border:1px solid #bbb}
+[data-page^="notes-multi-agent-search-"] :is(th,td[align="right"]){white-space:nowrap}
 .reading h1{font-synthesis:none}
 @media(max-width:780px){.reading h1{font-size:clamp(24px,7.1vw,32px)}.reading .return{width:100%;top:0;left:0;padding:12px 6%}}
 
