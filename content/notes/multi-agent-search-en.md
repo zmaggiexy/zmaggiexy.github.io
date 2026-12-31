@@ -1,5 +1,5 @@
 ---
-title: "Multi-agent Search"
+title: "Multi-agent Search — a COMP3270 coursework"
 tags: [AI, CS]
 lang: en
 translationKey: multi-agent-search
